@@ -66,20 +66,20 @@ export default defineEventHandler(async (event): Promise<ParcelListResponse> => 
 	}
 
 	if (dateFrom !== null && (!DATE_PATTERN.test(dateFrom) || Number.isNaN(new Date(dateFrom).getTime()))) {
-	throw createError({
-		statusCode: 400,
-		statusMessage: 'Invalid date range',
-		message: '"dateFrom" must be a valid date in YYYY-MM-DD format',
-	})
-}
+		throw createError({
+			statusCode: 400,
+			statusMessage: 'Invalid date range',
+			message: '"dateFrom" must be a valid date in YYYY-MM-DD format',
+		})
+	}
 
-if (dateTo !== null && (!DATE_PATTERN.test(dateTo) || Number.isNaN(new Date(dateTo).getTime()))) {
-	throw createError({
-		statusCode: 400,
-		statusMessage: 'Invalid date range',
-		message: '"dateTo" must be a valid date in YYYY-MM-DD format',
-	})
-}
+	if (dateTo !== null && (!DATE_PATTERN.test(dateTo) || Number.isNaN(new Date(dateTo).getTime()))) {
+		throw createError({
+			statusCode: 400,
+			statusMessage: 'Invalid date range',
+			message: '"dateTo" must be a valid date in YYYY-MM-DD format',
+		})
+	}
 
 	if (dateFrom !== null && dateTo !== null && dateFrom > dateTo) {
 		throw createError({
